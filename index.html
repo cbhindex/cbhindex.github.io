@@ -278,7 +278,7 @@
 								<h2>Research</h2>
 							</header>
 
-							<p class="text-left research-intro">I develop AI methods for cancer tissue images that stay reliable outside the laboratory that produced them. Across projects the recurring questions are the same: does the model generalise to another hospital's slides, can a pathologist see the evidence behind its output, and does that still hold when the stain, the scanner or the tumour changes.</p>
+							<p class="text-left research-intro">I develop AI methods for cancer tissue images that stay reliable outside the laboratory that produced them. Across projects the recurring questions are the same: does the model generalise to another hospital's slides, can a pathologist see the evidence behind its output, and does that still hold when the stain, the scanner or the tumour changes, or the slide has faded with age.</p>
 
 							<article class="research-card">
 								<div class="research-card-top">
@@ -389,6 +389,122 @@
 										</div>
 										
 										<p class="text-left">Alongside this, I also investigate tumour classification approaches in soft tissue pathology, including methods that address common diagnostic challenges. An example is an earlier work on developing computational pipelines to distinguish between benign lipomas and malignant atypical lipomatous tumours from whole slide images, a task that often requires detailed morphological assessment and specialist review. These complementary research directions, exploring colour-related techniques as well as advancing tumour classification methods, aim to pave the way for more reliable, adaptable, and clinically useful AI tools in digital pathology.</p>
+									</div>
+								</details>
+							</article>
+
+							<article class="research-card">
+								<div class="research-card-top">
+									<div class="research-card-copy">
+										<header class="research-card-header">
+											<h3 class="text-left section-heading"><strong>Faded archival slides and the limits of colour normalisation</strong></h3>
+										</header>
+
+										<figure class="research-preview">
+											<span class="research-preview-media">
+												<picture>
+													<source srcset="images/fadebench_examples.webp" type="image/webp" />
+													<img
+														src="images/fadebench_examples.jpg"
+														alt="Three faded archival H&amp;E regions, each shown destained then restained, as archived, and after five colour normalisation methods, labelled with their colour difference from the restained reference."
+														loading="lazy"
+														decoding="async"
+														width="1400"
+														height="669"
+													/>
+												</picture>
+											</span>
+											<figcaption>Three faded regions as archived, restained (the reference) and after five colour normalisation methods.</figcaption>
+										</figure>
+
+										<ul class="research-tags" aria-label="Research topics">
+											<li>Digital Pathology</li>
+											<li>Colour Normalisation</li>
+											<li>Archival Slides</li>
+											<li>Foundation Models</li>
+										</ul>
+
+										<p class="text-left research-summary">Pathology archives hold decades of H&amp;E slides, but stains fade with age. Colour normalisation is the routine fix, yet whether a recoloured faded image matches the same section freshly stained had remained untested. FadeBench creates that reference physically: 97 faded archival sections were chemically destained, restained and rescanned, so every faded image can be compared with the same cells restained. Across five classical and generative methods, none consistently brought tissue colour back to the restained reference and all moved foundation-model representations farther from it &mdash; yet three of the five still brought CellViT nucleus segmentation into closer agreement with that on the restained section. Colour normalisation recolours rather than restores; its value has to be judged on the task it serves.</p>
+									</div>
+								</div>
+
+								<div class="research-meta-grid">
+									<div class="research-meta-block">
+										<p class="research-meta-label">Collaborators</p>
+										<p class="text-left">UCL Cancer Institute, Royal National Orthopaedic Hospital, University College London Hospitals, Human Technopole, and Hebrew University-Hadassah Medical Center.</p>
+									</div>
+									<div class="research-meta-block">
+										<p class="research-meta-label">Representative outputs</p>
+										<ul class="research-points">
+											<li>FadeBench, a benchmarking framework that pairs 97 naturally faded archival H&amp;E sections with the same sections destained and restained (preprint forthcoming).</li>
+											<li>A four-level evaluation of five colour normalisation methods, with a Python package for other archives (to be released with the preprint).</li>
+											<li>A related PLISM study (MICAD 2026): Reinhard and Macenko normalisation did not consistently improve cross-scanner, cross-stain retrieval with two pathology foundation models.</li>
+										</ul>
+									</div>
+								</div>
+
+								<div class="research-actions">
+									<!-- Add when the bioRxiv DOI is confirmed:
+									<a href="https://doi.org/10.64898/XXXX" target="_blank" rel="noopener noreferrer" class="button research-button">FadeBench Preprint</a> -->
+									<a href="https://bhchai.com/fadebench-explorer/" target="_blank" rel="noopener noreferrer" class="button research-button">Interactive Explorer</a>
+									<!-- Add when the repository is public:
+									<a href="https://github.com/cbhindex/fadebench" target="_blank" rel="noopener noreferrer" class="button research-button">Code</a> -->
+									<a href="https://doi.org/10.64898/2026.10.13.758918" target="_blank" rel="noopener noreferrer" class="button research-button">MICAD 2026 Preprint</a>
+								</div>
+
+								<details class="research-details">
+									<summary>
+										<span class="details-label-closed">Show details</span>
+										<span class="details-label-open">Hide details</span>
+									</summary>
+									<div class="research-details-content">
+										<p class="text-left">Pathology archives hold decades of H&amp;E slides on which diagnoses were made, many linked to patient outcomes, and they are becoming a major resource for AI. Stained sections fade with age and light, however, enough to change pathologists' diagnoses, and for a model a faded slide is one more source of colour shift. The routine remedy is not to restain the glass but to recolour the scanned image. Judging whether that recolouring restores a faded slide needs a reference that earlier studies lacked: neighbouring sections do not show exactly the same cells, and artificially faded slides have not aged.</p>
+
+										<div class="row aln-center aln-middle media-row">
+											<div class="col-10 col-12-mobile">
+												<figure class="item">
+													<span class="image fit">
+														<picture>
+															<source srcset="images/fadebench_design.webp" type="image/webp" />
+															<img
+																src="images/fadebench_design.jpg"
+																alt="FadeBench study design: faded slides are scanned, destained, restained and rescanned; the paired whole-slide images are registered and tiled; the faded regions are colour-normalised; and the faded and normalised images are compared with the restained reference at four levels."
+																loading="lazy"
+																decoding="async"
+																width="1400"
+																height="1272"
+															/>
+														</picture>
+													</span>
+													<figcaption>The FadeBench design. (a) Each faded archival section is scanned as archived, chemically destained, restained with H&amp;E and scanned again, and the two whole-slide images are registered. (b) Paired regions are extracted, and the faded originals are colour-normalised by five methods. (c) The faded original and each normalised image are compared with the restained reference at four levels: pixel colour, stain vectors, nucleus segmentation and foundation-model representation.</figcaption>
+												</figure>
+											</div>
+										</div>
+
+										<p class="text-left">FadeBench builds that reference from the slides themselves. Each of 97 archival sections from three cohorts was scanned as archived, chemically destained, restained with H&amp;E and scanned again, so the faded image and its reference show the same cells and can be aligned down to single nuclei. Five methods, three classical (Reinhard, Macenko and Vahadane) and two generative (Pix2Pix and StainNet), were compared with the reference on 32 held-out slides at four levels, from what the eye sees to what AI uses: pixel colour, the estimated stain vectors, nucleus segmentation and the embeddings of pathology foundation models. The restained section is an experimental reference rather than ground truth: it shows the tissue restained now, not as it looked when first stained.</p>
+
+										<div class="row aln-center aln-middle media-row">
+											<div class="col-10 col-12-mobile">
+												<figure class="item">
+													<span class="image fit">
+														<picture>
+															<source srcset="images/fadebench_examples.webp" type="image/webp" />
+															<img
+																src="images/fadebench_examples.jpg"
+																alt="Three faded archival H&amp;E regions, each shown destained then restained, as archived, and after the Reinhard, Macenko, Vahadane, Pix2Pix and StainNet colour normalisation methods, labelled with their colour difference from the restained reference."
+																loading="lazy"
+																decoding="async"
+																width="1400"
+																height="669"
+															/>
+														</picture>
+													</span>
+													<figcaption>Three faded regions (rows), each shown destained then restained (the paired reference), as archived (Original), and after each of five colour normalisation methods. &Delta;E<sub>00</sub> is each image's colour difference from the paired reference; lower is closer. The rows illustrate three patterns: all five methods bring the colour closer (A, rare: 1.5% of regions), all five move it farther away (B, the most common: 43.6%), and only StainNet brings it closer (C, 26.7%). The study-level results can be explored in the <a href="https://bhchai.com/fadebench-explorer/" target="_blank" rel="noopener noreferrer">interactive explorer</a>.</figcaption>
+												</figure>
+											</div>
+										</div>
+
+										<p class="text-left">Colour normalisation changes how a faded slide appears to AI without returning it to how it would look freshly stained. Each method pulls every image towards a standard appearance rather than towards that section freshly stained, so only where the faded image differed most in colour from its restained reference did one method, StainNet, bring the colour closer. Gains in nucleus segmentation came from finding more of the nuclei seen on the restained section, and did not track how close the image came to it: Reinhard moved the image farther away on every image measure, yet improved segmentation agreement. A normalised archival image should therefore be read as recoloured, not restored, and whether to normalise should be decided on the task the AI performs. It extends the cross-laboratory foundation-model study from variation between laboratories and scanners to the fading of archival slides.</p>
 									</div>
 								</details>
 							</article>
