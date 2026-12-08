@@ -424,7 +424,7 @@
 											<li>Molecular Correlates</li>
 										</ul>
 
-										<p class="text-left research-summary">A molecular test tells you that a tumour carries an alteration; it does not tell you where in the tissue that alteration shows itself. I build weakly supervised models that predict molecular status from routine H&amp;E slides and link each prediction to morphological sub-populations a pathologist can inspect and name. The aim is not a stronger classifier but a readable one, producing evidence that can be located on the slide, reviewed, and disagreed with.</p>
+										<p class="text-left research-summary">A molecular test tells you whether a tumour carries an alteration; it does not tell you how that alteration changes the tissue. I map these changes, the alteration's morphological footprint, on routine H&amp;E slides: models trained only on each slide's molecular status assign every tile to one of a few recurring tissue patterns that a pathologist can inspect and name; I then compare those patterns, and the cells within them, between altered and non-altered tumours. The aim is not a stronger classifier but a readable one, producing evidence that can be located on the slide, reviewed, and disagreed with &mdash; and, if such footprints prove robust, groundwork for image-based biomarker pre-screening, with molecular testing reserved for confirmation.</p>
 									</div>
 								</div>
 
@@ -436,15 +436,15 @@
 									<div class="research-meta-block">
 										<p class="research-meta-label">Representative outputs</p>
 										<ul class="research-points">
-											<li>Pheno-MYCN, mapping the morphological footprint of MYCN amplification in paediatric neuroblastoma.</li>
+											<li>PhenoTrace, a workflow designed to map the morphological footprint of oncogenic alterations in routine H&amp;E, so far applied to MYCN amplification in high-risk neuroblastoma (trained model: Pheno-MYCN).</li>
 											<li>Cell-level spatial profiling linking model-derived phenotypes to nuclear organisation and necrosis.</li>
 										</ul>
 									</div>
 								</div>
 
 								<div class="research-actions">
-									<a href="https://www.biorxiv.org/content/10.64898/2026.08.20.745848v1" target="_blank" rel="noopener noreferrer" class="button research-button">Pheno-MYCN Preprint</a>
-									<a href="https://github.com/cbhindex/pheno_mycn" target="_blank" rel="noopener noreferrer" class="button research-button">Code</a>
+									<a href="https://doi.org/10.64898/2026.08.20.745848" target="_blank" rel="noopener noreferrer" class="button research-button">PhenoTrace Preprint</a>
+									<a href="https://github.com/cbhindex/PhenoTrace" target="_blank" rel="noopener noreferrer" class="button research-button">Code</a>
 								</div>
 
 								<details class="research-details">
@@ -453,7 +453,7 @@
 										<span class="details-label-open">Hide details</span>
 									</summary>
 									<div class="research-details-content">
-										<p class="text-left">MYCN amplification has been a prognostic marker in paediatric neuroblastoma for decades, and it is accompanied by morphological changes that signal high-risk disease. Yet quantitative assessment of that morphology stops at what pathologists can reliably count, the mitosis-karyorrhexis index; other high-risk features, such as nuclear size, pleomorphism and anaplasia, lack formal criteria. That leaves a gap: the index can neither capture the full morphological landscape of high-risk biology nor show where in the tumour it lies. Pheno-MYCN is built to address that gap, linking slide-level MYCN prediction to interpretable morphological sub-populations on routine H&amp;E whole-slide images.</p>
+										<p class="text-left">MYCN amplification has been a prognostic marker in paediatric neuroblastoma for decades, and it is known to accompany unfavourable histology: poorly differentiated tumours with a high mitosis-karyorrhexis index. How it shapes tissue composition and cellular organisation, however, has remained largely unquantified, and deep-learning models that predict MYCN from H&amp;E have mainly described the morphology behind their calls qualitatively. PhenoTrace, a workflow for mapping the morphological footprint of an oncogenic alteration, was applied here to MYCN as a test case: its trained model, Pheno-MYCN, links slide-level MYCN prediction to interpretable morphological sub-populations on routine H&amp;E whole-slide images.</p>
 
 										<div class="row aln-center aln-middle media-row">
 											<div class="col-10 col-12-mobile">
@@ -463,7 +463,7 @@
 															<source srcset="images/pheno_mycn_full.webp" type="image/webp" />
 															<img
 																src="images/pheno_mycn_full.jpg"
-																alt="Five model-derived neuroblastoma phenotypes with representative tiles, whole-slide thumbnails, a clustered heat map, and per-phenotype composition, survival and enrichment summaries."
+																alt="Hierarchical clustering of all 189 slides into five slide-level groups by their mix of four tumour-associated tissue phenotypes: a clustered heat map, surrounded by representative tiles and a whole-slide thumbnail for each group and per-group composition, survival, MYCN-amplification, primary-to-relapse and enrichment summaries."
 																loading="lazy"
 																decoding="async"
 																width="1400"
@@ -471,12 +471,12 @@
 															/>
 														</picture>
 													</span>
-													<figcaption>The five groups that emerge when all 189 slides are clustered, blind to MYCN status, by their mix of four tumour-associated Pheno-MYCN phenotypes. For each, three representative tiles and a whole-slide thumbnail sit beside its composition, median survival, MYCN-amplification rate and relative phenotype enrichment. The clustered heat map in the centre separates the two necrosis-rich groups (haemorrhagic &amp; necrotic; necrotic), which are enriched for MYCN amplification, from the three that are not.</figcaption>
+													<figcaption>The five groups that emerge when all 189 slides are clustered, without MYCN labels at the clustering step, by their mix of four tumour-associated Pheno-MYCN phenotypes. For each, three representative tiles and a whole-slide thumbnail sit beside its composition, median survival, MYCN-amplification rate, primary-to-relapse split and relative phenotype enrichment. The clustered heat map in the centre separates the two necrosis-rich groups (haemorrhagic &amp; necrotic; necrotic), which are enriched for MYCN amplification, from the three that are not.</figcaption>
 												</figure>
 											</div>
 										</div>
 
-										<p class="text-left">Across 189 slides, the framework resolves each into phenotypic clusters that expert pathology review maps onto recognised neuroblastoma morphologies. Cell-level profiling then shows that MYCN amplification marks every sub-population, but through a different feature in each: densely cellular yet disorganised tumour with sparser, less diverse cellular networks, and, for haemorrhagic and acellular necrosis, chiefly their greater abundance in amplified tumours. MYCN-amplified-like tissue is identifiable per slide from cell-level features alone, and can be traced as a continuous gradient within a tumour rather than as a single label attached to the whole case.</p>
+										<p class="text-left">Across 189 slides from 86 patients with high-risk neuroblastoma, the framework resolves each into phenotypic clusters that expert pathology review maps onto recognised neuroblastoma morphologies. Cell-level profiling then shows that MYCN amplification leaves a signature in each of the four tumour-associated sub-populations, but through different features: in the two tumour patterns, cells in amplified tumours form less connected networks (and, in loose tumour, are less varied in cell type), which may partly reflect karyorrhexis, loss of differentiation or the segmentation of crowded nuclei; in the two necrosis patterns only colour and intensity differ, which may reflect tissue composition or residual staining variation, so their link to MYCN rests chiefly on their greater abundance in amplified tumours. In an exploratory analysis of selected slides, cell-level features alone separated amplified from non-amplified slides, and regions within a single tumour spanned a continuous range of MYCN-like scores &mdash; a measure of morphological similarity, not of each region's genotype.</p>
 
 										<p class="text-left">Here the prediction task is a probe of MYCN biology rather than an end in itself. A stronger classifier that cannot show its working is of limited use to a reporting pathologist; a model whose evidence can be pointed at on the slide can be checked, challenged, and eventually trusted. That matters most where molecular testing is delayed, limited or unavailable: there, a readable H&amp;E signal could help triage cases for confirmatory FISH rather than replace it.</p>
 									</div>
